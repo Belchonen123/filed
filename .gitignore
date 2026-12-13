@@ -66,3 +66,7 @@ ALL_APP_SOURCE_CODE.txt
 CODE-EXPORT-FOR-REVIEW.txt
 tmp-*
 logs/
+
+# local test and preview output (sources live in scripts/ and tests/)
+/.test-build/
+/intake-preview/

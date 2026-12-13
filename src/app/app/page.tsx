@@ -21,6 +21,7 @@ import { Badge } from "@/components/ui/badge";
 import { STATUS_META, CaseStatus } from "@/components/case-status";
 import { getClaimTypeLabel } from "@/lib/jurisdictions";
 import { WorkflowGuide } from "@/components/workflow-guide";
+import { SavedDraftCard } from "@/components/saved-draft-card";
 import {
   EmptyState,
   LoadingRows,
@@ -50,6 +51,8 @@ export default function CasesPage() {
       />
 
       <WorkflowGuide active="start" />
+
+      <SavedDraftCard />
 
       {cases === undefined ? (
         <LoadingRows rows={3} />
