@@ -228,8 +228,18 @@ export function LoadingRows({ rows = 3 }: { rows?: number }) {
   );
 }
 
-export function FieldLabel({ children }: { children: ReactNode }) {
-  return <label className="text-sm font-medium">{children}</label>;
+export function FieldLabel({
+  children,
+  htmlFor,
+}: {
+  children: ReactNode;
+  htmlFor?: string;
+}) {
+  return (
+    <label htmlFor={htmlFor} className="text-sm font-medium">
+      {children}
+    </label>
+  );
 }
 
 export function TextInput(props: React.InputHTMLAttributes<HTMLInputElement>) {

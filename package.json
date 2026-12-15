@@ -6,7 +6,10 @@
     "dev": "cross-env NODE_OPTIONS=--max-http-header-size=65536 next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test": "node scripts/run-tests.mjs",
+    "intake:preview": "node scripts/build-intake-preview.mjs",
+    "intake:check": "node scripts/check-intake-preview.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.98.0",

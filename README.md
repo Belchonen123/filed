@@ -1,36 +1,45 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Filed
 
-## Getting Started
+A guided case builder for Michigan small-claims disputes. A person describes what happened, the app classifies the dispute, asks follow-up questions in a chat, and drafts a demand letter and court forms for the person to review.
 
-First, run the development server:
+Filed is not a law firm. Filing through MiFILE is demo-only in this code until real court e-filing credentials exist; Ohio, Indiana and Illinois are listed as waitlist states with no workflow.
+
+## Stack
+
+Next.js 16 and React 19, Convex (database and server functions), Clerk (sign-in), Anthropic's API for classification and drafting, pdf-lib for the forms, Tailwind CSS 4.
+
+## Run it
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The app needs a Convex deployment and Clerk keys in `.env.local`. `DEPLOY.md` lists the settings.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Checks
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm test               # the new-case draft and checklist rules (Node's test runner)
+npm run lint
+npx tsc --noEmit
+```
 
-## Learn More
+## New-case checklist: local preview
 
-To learn more about Next.js, take a look at the following resources:
+The new-case form saves a draft on the device, reopens it, and shows a checklist of which inputs still need attention. To try it without an account or a server:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npm run intake:preview   # builds intake-preview/index.html
+npm run intake:check     # clicks through it in headless Chrome
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Open `intake-preview/index.html` in a browser. It uses a made-up dispute, makes no network calls, and creates, files and sends nothing.
 
-## Deploy on Vercel
+Where the code lives:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `src/lib/intake-draft.ts`: the checklist rules and the saved-draft format, shared by everything below.
+- `src/components/new-case-form.tsx`: the form.
+- `src/components/intake-checklist.tsx`: the checklist card.
+- `src/components/saved-draft-card.tsx`: the "resume your draft" card on the cases page.
+- `tests/intake-draft.test.tsx`: the tests.
